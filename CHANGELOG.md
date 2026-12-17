@@ -5,6 +5,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Security
+- **Next.js 16.2.12 to 16.5.2**, the December 15 security release. No page changed.
+- **Sign-in email library (nodemailer) 7 to 10.6.7**, through a factory-admin sync. `/admin` looks the same.
+
 ### Changed (2026-11-11)
 - **Moved onto the shared Site Factory database** (`plvuwopoqzgyddadtsvn`). The site's own
   Supabase project was paused on 2026-09-25, which left `/blog` showing "No posts yet" and

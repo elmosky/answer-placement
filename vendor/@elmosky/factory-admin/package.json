@@ -33,7 +33,7 @@
     "@tiptap/extension-typography": "^2.6.0",
     "@tiptap/react": "^2.6.0",
     "@tiptap/starter-kit": "^2.6.0",
-    "nodemailer": "^7.0.0"
+    "nodemailer": "^10.6.7"
   },
   "peerDependencies": {
     "@supabase/supabase-js": "^2",
