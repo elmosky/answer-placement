@@ -21,6 +21,21 @@ Local dev reads and writes **production**: there is no dev database.
 Factory packages live in `vendor/@elmosky/` and are edited only in `~/projects/factory-packages`;
 update them with `factory-launch sync answerplacement --apply`. The build fails if the copy here is edited.
 
+## Blog articles
+
+Articles are written and approved in `~/Documents/ChatGPT/B2B Content Brands (Brew, LT)/work/answerplacement/`.
+
+```bash
+node scripts/import-editorial-packages.mjs <package-dir>... --preview posts.json
+BLOG_PREVIEW_FILE=posts.json npm run dev          # read them locally, touches no database
+doppler run -- node scripts/import-editorial-packages.mjs <package-dir>... --apply   # drafts, approved only
+```
+
+Publish from `/admin`. Tags drive the layout: `series:<name>` links related articles,
+`branch:<key>` picks the cover (keys in `lib/places.ts`, `branch:all` for the main guide), and
+`alt:<text>` describes it. A paragraph `[figure:<kind>] caption` places a chart from
+`components/blog/figures.tsx`.
+
 ## Secrets
 
 Doppler project `answer-placement`, config `dev` (`doppler.yaml`). Shared factory values

@@ -1,86 +1,28 @@
 import Link from 'next/link'
 import type { PostSummary } from '@/lib/types'
+import { Cover } from '@/components/blog/cover'
 
-export function PostCard({ post, variant = 'grid' }: { post: PostSummary; variant?: 'grid' | 'list' | 'magazine' }) {
-  if (variant === 'list') {
-    return (
-      <Link
-        href={`/blog/${post.slug}`}
-        className="group block py-6 border-b transition-colors"
-        style={{ borderColor: 'var(--color-border)' }}
-      >
-        <div className="flex items-center gap-3 mb-2">
-          <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: 'var(--color-brand)' }}>
-            {post.category}
-          </span>
-          {post.read_time && (
-            <span className="text-xs" style={{ color: 'var(--color-muted-foreground)' }}>
-              {post.read_time} min read
-            </span>
-          )}
-        </div>
-        <h3
-          className="text-2xl font-bold mb-2 transition-colors"
-          style={{ color: 'var(--color-foreground)' }}
-        >
-          {post.title}
-        </h3>
-        <p className="line-clamp-2" style={{ color: 'var(--color-muted-foreground)' }}>{post.excerpt}</p>
-      </Link>
-    )
-  }
-
-  if (variant === 'magazine') {
-    return (
-      <Link href={`/blog/${post.slug}`} className="group block">
-        {post.featured_image && (
-          <div
-            className="aspect-[4/3] overflow-hidden mb-4"
-            style={{ background: 'var(--color-muted)', borderRadius: 'var(--radius-md)' }}
-          >
-            <img
-              src={post.featured_image}
-              alt={post.title}
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-            />
-          </div>
-        )}
-        <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--color-brand)' }}>
-          {post.category}
-        </p>
-        <h3
-          className="text-xl font-bold leading-snug mb-2"
-          style={{ color: 'var(--color-foreground)', fontFamily: 'var(--font-heading)' }}
-        >
-          {post.title}
-        </h3>
-        <p className="text-sm line-clamp-2" style={{ color: 'var(--color-muted-foreground)' }}>{post.excerpt}</p>
-      </Link>
-    )
-  }
-
-  // grid (default)
+/** `lead` is the wide card at the top of the index; the rest are the grid. */
+export function PostCard({ post, lead = false }: { post: PostSummary; lead?: boolean }) {
   return (
-    <Link href={`/blog/${post.slug}`} className="group block">
-      {post.featured_image && (
-        <div
-          className="aspect-video overflow-hidden mb-3"
-          style={{ background: 'var(--color-muted)', borderRadius: 'var(--radius-lg)' }}
-        >
-          <img
-            src={post.featured_image}
-            alt={post.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-          />
-        </div>
-      )}
-      <p className="text-xs font-semibold uppercase tracking-wider mb-1" style={{ color: 'var(--color-brand)' }}>
-        {post.category}
-      </p>
-      <h3 className="font-semibold leading-snug mb-1" style={{ color: 'var(--color-foreground)' }}>
-        {post.title}
-      </h3>
-      <p className="text-sm line-clamp-2" style={{ color: 'var(--color-muted-foreground)' }}>{post.excerpt}</p>
+    <Link href={`/blog/${post.slug}`} className={`group block ${lead ? 'md:grid md:grid-cols-[3fr_2fr] md:items-center md:gap-10' : ''}`}>
+      <div className="aspect-[2/1] overflow-hidden border" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-lg)' }}>
+        {post.featured_image ? (
+          // eslint-disable-next-line @next/next/no-img-element -- covers can live on any host
+          <img src={post.featured_image} alt={post.cover_alt || ''} className="h-full w-full object-cover" />
+        ) : (
+          <Cover branch={post.branch} slug={post.slug} alt={post.cover_alt} />
+        )}
+      </div>
+      <div className={lead ? 'mt-5 md:mt-0' : 'mt-4'}>
+        <h2 className={`font-bold leading-tight group-hover:underline underline-offset-4 ${lead ? 'text-2xl sm:text-3xl' : 'text-xl'}`}>
+          {post.title}
+        </h2>
+        <p className="mt-2 leading-relaxed" style={{ color: 'var(--color-muted-foreground)' }}>{post.excerpt}</p>
+        {post.read_time && (
+          <p className="mt-3 text-sm" style={{ color: 'var(--color-muted-foreground)' }}>{post.read_time} min read</p>
+        )}
+      </div>
     </Link>
   )
 }

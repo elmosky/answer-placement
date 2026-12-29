@@ -93,11 +93,15 @@ export type Post = {
   created_at: string
   updated_at: string
   seo_score: number | null
+  /** Read out of tags in lib/data.ts. */
+  series?: string
+  branch?: string
+  cover_alt?: string
 }
 
 export type PostSummary = Pick<
   Post,
-  'id' | 'title' | 'slug' | 'excerpt' | 'category' | 'featured_image' | 'created_at' | 'published_at' | 'read_time' | 'status'
+  'id' | 'title' | 'slug' | 'excerpt' | 'category' | 'featured_image' | 'created_at' | 'updated_at' | 'published_at' | 'read_time' | 'status' | 'tags' | 'is_featured' | 'series' | 'branch' | 'cover_alt'
 >
 
 export type BankRate = {

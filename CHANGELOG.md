@@ -5,6 +5,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added (2026-12-29)
+- **Blog brought level with Brew Content and LocalTrophy:** covers, byline and author bio, contents
+  list on long guides, FAQ headings, tables, charts, series links, a report card at the end, and
+  Article and breadcrumb data for search engines. Blog is in the top menu.
+- `lib/places.ts`: the 36 places and eight groups behind the "Where AI looks" guide. Covers and the
+  map figure are drawn from it, so the list and the pictures can't disagree.
+- `scripts/import-editorial-packages.mjs`: loads finished articles as drafts. It refuses any
+  article without Alex's approval tick.
+- `BLOG_PREVIEW_FILE` and `BLOG_PREVIEW_DRAFTS`: read unpublished articles locally. Both are
+  ignored in production builds.
+- Articles can go out one at a time: a link to a post that isn't live yet stays hidden until it is
+  (`components/blog/article-body.tsx`).
+- `npm run check:responsive` (from LocalTrophy). It currently fails on header and footer links
+  under 40px tall, on the live site too. No page scrolls sideways.
+
 ### Security
 - **Next.js 16.2.12 to 16.5.2**, the December 15 security release. No page changed.
 - **Sign-in email library (nodemailer) 7 to 10.6.7**, through a factory-admin sync. `/admin` looks the same.

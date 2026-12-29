@@ -1,51 +1,37 @@
 import type { Metadata } from 'next'
-import { siteConfig } from '@/site.config'
-import { resolveTheme } from '@/themes'
 import { getAllPosts } from '@/lib/data'
 import { PostCard } from '@/components/post-card'
 
 export const revalidate = 3600
 
+const DESCRIPTION = 'Plain guides to getting your business found in search, cited in AI answers and recommended by AI tools.'
+
 export const metadata: Metadata = {
   title: 'Blog',
-  description: `Latest articles from ${siteConfig.name}.`,
+  description: DESCRIPTION,
   alternates: { canonical: '/blog' },
 }
 
 export default async function BlogIndexPage() {
-  const theme = resolveTheme(siteConfig.theme, siteConfig.themeOverrides)
-  const variant = theme.layout.blogIndex
   const posts = await getAllPosts()
+  const lead = posts.find((p) => p.is_featured) ?? posts[0]
 
   return (
-    <div className="mx-auto px-6 py-12" style={{ maxWidth: 'var(--container)' }}>
-      <header className="mb-10">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">Blog</h1>
-        <p style={{ color: 'var(--color-muted-foreground)' }}>
-          Articles, guides, and updates from {siteConfig.name}.
-        </p>
+    <div className="mx-auto px-6 py-12 md:py-16" style={{ maxWidth: 'var(--container)' }}>
+      <header className="mb-10 max-w-2xl">
+        <h1 className="mb-3 text-4xl font-bold tracking-tight sm:text-5xl">Blog</h1>
+        <p className="text-lg leading-relaxed" style={{ color: 'var(--color-muted-foreground)' }}>{DESCRIPTION}</p>
       </header>
 
-      {posts.length === 0 ? (
+      {!lead ? (
         <p style={{ color: 'var(--color-muted-foreground)' }}>No posts yet. Check back soon.</p>
-      ) : variant === 'list' ? (
-        <div className="max-w-2xl">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} variant="list" />
-          ))}
-        </div>
-      ) : variant === 'magazine' ? (
-        <div className="grid md:grid-cols-3 gap-8">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} variant="magazine" />
-          ))}
-        </div>
       ) : (
-        <div className="grid sm:grid-cols-2 gap-8">
-          {posts.map((post) => (
-            <PostCard key={post.id} post={post} variant="grid" />
-          ))}
-        </div>
+        <>
+          <PostCard post={lead} lead />
+          <div className="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2">
+            {posts.filter((p) => p !== lead).map((post) => <PostCard key={post.id} post={post} />)}
+          </div>
+        </>
       )}
     </div>
   )

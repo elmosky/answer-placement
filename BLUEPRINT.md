@@ -1,6 +1,7 @@
 # Answer Placement — Build Blueprint
 
-> **Status (2026-11-11):** live, one-time $29 paid audit. Runs as a tenant of the shared
+> **Status (2026-12-29):** blog layout, article loader and "Where AI looks" series built, awaiting approval and deploy.
+> **Since 2026-11-11:** live, one-time $29 paid audit. Runs as a tenant of the shared
 > Site Factory database (`plvuwopoqzgyddadtsvn`): blog in factory `posts`, audits in
 > `answerplacement_audits`, `/admin` is factory-admin. §1 tiers, §4 data model and §6 pricing
 > below are the original plan and partly obsolete; README.md describes what is built.
